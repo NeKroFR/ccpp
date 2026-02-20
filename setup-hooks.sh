@@ -93,3 +93,11 @@ done
 
 echo ""
 echo "Done. Hooks active in $GIT_HOOKS"
+
+echo ""
+echo "Renaming .cc files to .cpp in current repo..."
+find . -name "*.cc" -not -path "./.git/*" | while read f; do
+    mv "$f" "${f%.cc}.cpp"
+    echo "  renamed: $f -> ${f%.cc}.cpp"
+done
+echo "Rename complete."
